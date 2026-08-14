@@ -58,17 +58,14 @@ struct FullCodableItem: Codable, FetchableRecord, PersistableRecord {
   var foo: Foo?
 }
 
-@Table
+@Table("item")
 struct FullTableItem: FetchableRecord, PersistableRecord {
-  static var databaseTableName: String {
-    "item"
-  }
-
   var id: Int
   var a: Int?
   var b: Int?
   var c: Int?
-  var foo: Foo?
+  @Column("foo")
+  var bar: Foo?
 }
 
 struct LightCodableItem: Codable, FetchableRecord, PersistableRecord {
@@ -82,12 +79,8 @@ struct LightCodableItem: Codable, FetchableRecord, PersistableRecord {
   var c: Int?
 }
 
-@Table
+@Table("item")
 struct LightTableItem: FetchableRecord, PersistableRecord {
-  static var databaseTableName: String {
-    "item"
-  }
-
   var id: Int
   var a: Int?
   var b: Int?

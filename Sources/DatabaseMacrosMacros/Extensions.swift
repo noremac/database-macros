@@ -1,6 +1,26 @@
 import SwiftSyntax
 import SwiftSyntaxMacros
 
+extension AttributeSyntax {
+  /// The first non-empty, non-interpolated string literal argument, if any.
+  var firstStringLiteralArgument: String? {
+    guard case .argumentList(let list) = arguments else {
+      return nil
+    }
+
+    for argument in list {
+      if let expression = argument.expression.as(StringLiteralExprSyntax.self),
+         expression.segments.count == 1,
+         case .stringSegment(let segment) = expression.segments.first,
+         !segment.content.text.isEmpty
+      {
+        return segment.content.text
+      }
+    }
+    return nil
+  }
+}
+
 extension VariableDeclSyntax {
   var isValidColumnVar: Bool {
     isInstance && !isComputed
@@ -19,21 +39,10 @@ extension VariableDeclSyntax {
 
   func columnNameOverride() -> String? {
     for attribute in attributes {
-      switch attribute {
-      case .attribute(let attr):
-        if attr.attributeName.tokens(viewMode: .all).map(\.tokenKind) == [.identifier("Column")] {
-          guard case .argumentList(let list) = attr.arguments else {
-            return nil
-          }
-
-          for argument in list {
-            if let expression = argument.expression.as(StringLiteralExprSyntax.self), expression.segments.count == 1 {
-              return expression.segments.first?.trimmedDescription
-            }
-          }
-        }
-      default:
-        break
+      if case .attribute(let attr) = attribute,
+         attr.attributeName.as(IdentifierTypeSyntax.self)?.name.text == "Column"
+      {
+        return attr.firstStringLiteralArgument
       }
     }
     return nil
