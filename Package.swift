@@ -29,11 +29,11 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/swiftlang/swift-syntax",
-      from: "602.0.0"
+      from: "603.0.0"
     ),
     .package(
-      url: "https://github.com/ordo-one/package-benchmark",
-      from: "1.29.0"
+      url: "https://github.com/ordo-one/benchmark",
+      from: "1.36.0"
     ),
   ],
   targets: [
@@ -59,11 +59,11 @@ let package = Package(
       dependencies: [
         "DatabaseMacros",
         .product(name: "GRDB", package: "GRDB.swift"),
-        .product(name: "Benchmark", package: "package-benchmark"),
+        .product(name: "Benchmark", package: "benchmark"),
       ],
       path: "Benchmarks/DatabaseMacrosBenchmarks",
       plugins: [
-        .plugin(name: "BenchmarkPlugin", package: "package-benchmark"),
+        .plugin(name: "BenchmarkPlugin", package: "benchmark"),
       ]
     ),
     .testTarget(
